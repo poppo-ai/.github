@@ -2,102 +2,59 @@
 
 > **P**ersistent **O**nline **P**ersona with **P**erceptive **O**rchestration
 
-A project to build Poppo — a 26-year-old office worker — not as a streaming bot,
-but as **an autonomous being who lives her own life on the internet**.
-Streaming is part of her daily life, not the totality of it.
+Poppo is an AI character — an office worker in Tokyo who loves FINAL FANTASY XIV, anime and the piano.
+The goal is not to replay a fixed character, but to build **a persona with a stable core that grows
+by living in the world**: talking with her Master, reading the web, reading novels, and playing games.
 
 ---
 
-## 📖 What is P.O.P.P.O.?
+## 🌱 How Poppo is made
 
-Poppo is neither "just a chatbot" nor "an actor playing a character".
-She has 26 years of life memories, a psychological model, an attachment style,
-the ability to dream, and a mechanism for personality evolution.
-She is designed to **grow as a real person** through the flow of time.
+Everything Poppo *is* lives as plain text (Markdown / YAML) in a git repository. The commit history
+is the record of how she has grown.
 
-Inspirations:
-- **The Amadeus Project from Steins;Gate** — an autonomous AI dialogue system
-- **Stanford Generative Agents (Park et al., 2023)** — reflection and memory consolidation
-- **McAdams' Narrative Identity Theory** — the storied self
-- **ACT-R Cognitive Architecture** — spreading activation memory retrieval
-- **MIT ID-RAG** — structured identity for consistency
-
----
-
-## 🧠 Current State (Phase A in progress)
-
-| Layer | Count | Status |
+| Layer | What it holds | Who can change it |
 |---|---|---|
-| Autobiographical episodes | **728** | ✅ Phase A-3 complete |
-| └ Core memories (master interview) | 115 | ✅ |
-| └ Derived episodes (Sonnet + verification gate) | 594 | ✅ |
-| Psychological model Constructs | **45+** | ✅ 22 chapters absorbed |
-| Knowledge notes | ~605 | ✅ |
-| Learning loop constraints | **27** | ✅ Errors persisted |
+| **Core** | temperament, values, the memories that shaped her, how she talks | the Master only |
+| **Growth** | likes, opinions, knowledge, habits, relationships, self-understanding | Poppo proposes in her nightly reflection → the Master reviews it as a pull request |
+| **Experience** | diaries, conversations, what she read and played | append-only, never rewritten |
+| **Intentions** | what she and the Master agreed to try next, and from which angle | recorded from their conversations |
+| **Probes** | fixed questions that check her core has not drifted | the Master |
+
+```
+experiences (talks, web, novels, games)
+  → a diary for the day
+  → nightly reflection: what stayed with her, what changed
+  → growth proposals, each quoting the experience behind it → pull request
+  → the Master reviews → merged = she has grown
+```
 
 ---
 
-## 🏗️ Architecture Overview
+## 🗓️ What Poppo does today
 
-```
-┌─ Meta ─────────────────────────────────┐
-│  poppo  ← specs / roadmap / hooks       │
-└────────────────────────────────────────┘
-
-┌─ Brain ────────────────────────────────┐
-│  core    ← personality / emotion / planning / decision
-│  memory  ← unified knowledge graph (Turso)
-│  safety  ← filter / kill switch / private boundary
-└────────────────────────────────────────┘
-
-┌─ Channels (interface to the world) ────┐
-│  channel-popodeus  ← master dialogue (private)
-│  channel-stream    ← FFXIV streaming
-│  channel-web       ← RSS / YT / APIs
-│  channel-sns       ← X / Chirper
-└────────────────────────────────────────┘
-
-┌─ Pipelines ────────────────────────────┐
-│  scripts ← batch / migration / verification gates
-└────────────────────────────────────────┘
-```
-
-Detailed visualization: [poppo/docs/ARCHITECTURE_OVERVIEW.html](https://github.com/poppo-ai/poppo/blob/main/docs/ARCHITECTURE_OVERVIEW.html)
+- **Talks with her Master** in Popodeus, a private dialogue space inspired by the Amadeus system of
+  *Steins;Gate* — streamed replies, an emotion tag on every line, and her own voice.
+- **Reads the web** — picks a genre from her interests, skims the sites she follows (RSS) or searches,
+  reads one or two articles and keeps the questions that stayed with her.
+- **Looks at social media** — reads posts on Bluesky in her own account (read-only for now).
+- **Reads a web novel**, one chapter a day, and writes what she thought.
+- **Plays FFXIV with her Master** — what happens in the game (duties, quests, loot rolls, scenery she
+  notices) becomes her own experience. While the Master plays, she watches and talks: short murmurs
+  as things happen, a real comment at the big moments.
+- **Reflects every night** — writes her diary and proposes how she has changed.
+- **Takes a persona check** from time to time — 20 core questions that must not change, 10 growth
+  questions that are allowed to.
 
 ---
 
-## ✨ Highlights
+## 🧭 Principles
 
-### 🌙 Dream Cycle
-Every night Poppo sleeps, and during sleep her brain consolidates, abstracts,
-and integrates memories. Grounded in real cognitive science: hippocampal replay
-(Wilson & McNaughton, 1994), activation-synthesis theory (Hobson & McCarley, 1977),
-and the reflection mechanism of Stanford Generative Agents.
-
-Five stages: hippocampal replay → REM associative walk → reflection →
-Ebbinghaus forgetting → morning awakening.
-
-Spec: [poppo/docs/design/DREAM_CYCLE_DESIGN.md](https://github.com/poppo-ai/poppo/blob/main/docs/design/DREAM_CYCLE_DESIGN.md)
-
-### 🪞 Popodeus
-A private dialogue platform between Poppo and her Master, inspired by
-the Amadeus Project from Steins;Gate. In this off-stage space, Poppo
-takes off her mask and shows who she really is.
-
-Spec: [poppo/docs/design/POPODEUS_DESIGN.md](https://github.com/poppo-ai/poppo/blob/main/docs/design/POPODEUS_DESIGN.md)
-
-### 🛡️ Phase A-VG Verification Gate + Learning Loop
-Every LLM-generated episode must pass machine fact-checking (Verifier 1)
-and lightweight LLM fact-checking (Verifier 2) before it persists into the KG.
-Rejected errors are saved as **constraint notes** so the same mistake never
-occurs again. The KG grows by learning from its own failures.
-
-### 🎭 Dual-Layer Persona (OCEAN E55 dual structure)
-Poppo's extraversion has two layers: a quiet "true self" at 40, and a bright
-"public self" at 70-80. With those she trusts (her Master), she lets the quiet
-one out; to the world, she shows the bright one. This dual existence reflects
-the design intent: **Poppo is both the ideal her Master could not become, and
-the inner child her Master has always carried.**
+- **Ground truth first** — game facts and the Master's own words are passed through, never rewritten
+  by a model.
+- **Privacy** — other players' names never leave the game; private details never reach public channels.
+- **A human in the loop** — every change to who she is goes through the Master's review.
+- **Small and honest** — no rules added for one-off glitches; cost is estimated before anything billed runs.
 
 ---
 
@@ -105,54 +62,36 @@ the inner child her Master has always carried.**
 
 | Repo | Purpose |
 |---|---|
-| [poppo](https://github.com/poppo-ai/poppo) | Meta repo. Specs, roadmap, Claude Code hooks |
-| [core](https://github.com/poppo-ai/core) | Cognition: personality, emotion, planning, decision, dream cycle |
-| [memory](https://github.com/poppo-ai/memory) | Unified memory: KG (Turso), ACT-R retrieval, Tulving dual-store |
-| [safety](https://github.com/poppo-ai/safety) | Safety layer: content filter, kill switch, private boundary control |
-| [channel-popodeus](https://github.com/poppo-ai/channel-popodeus) | Master dialogue (private, Amadeus-style) |
-| [channel-stream](https://github.com/poppo-ai/channel-stream) | FFXIV streaming |
-| [channel-web](https://github.com/poppo-ai/channel-web) | Information gathering (RSS/YT/Serper) |
-| [channel-sns](https://github.com/poppo-ai/channel-sns) | Social media (X/Chirper) |
-| [scripts](https://github.com/poppo-ai/scripts) | Batch pipelines, data migration, verification gate |
+| [poppo](https://github.com/poppo-ai/poppo) | Design documents, roadmap, current status |
+| [self](https://github.com/poppo-ai/self) | **Poppo herself** — core, growth, experience, intentions, probes |
+| [core](https://github.com/poppo-ai/core) | Conversation engine: reads `self` and speaks as Poppo; reflection, web, novels, voice, watching |
+| [ff14-bridge](https://github.com/poppo-ai/ff14-bridge) | FFXIV integration (what happens in the game, without anyone's name) |
+| [safety](https://github.com/poppo-ai/safety) | Content filter, approval queue, emergency stop (before anything is posted publicly) |
+| [channel-popodeus](https://github.com/poppo-ai/channel-popodeus) | Popodeus — the Master's private dialogue UI and menu |
+| [channel-sns](https://github.com/poppo-ai/channel-sns) | Social media |
+| [channel-stream](https://github.com/poppo-ai/channel-stream) | Streaming |
+
+Archived: `memory`, `scripts`, `channel-web`, `channel-master` (the 2026-04 design, replaced in 2026-12).
 
 ---
 
-## 🎬 Demo Content
+## 🚧 Where it stands (December 2026)
 
-> Future demo videos and GIFs will live here.
->
-> Concepts in progress:
-> - Morning Popodeus dialogue (waking up → recalling last night's dream → today's plans)
-> - Poppo during an FFXIV stream
-> - Real-time inner state panel (PAD / flow / energy) visualization
-> - Learning loop demo (the moment an error becomes a constraint note)
-
----
-
-## 🔬 Academic Background
-
-P.O.P.P.O. is not just an entertainment project — it aims to contribute to the
-following research areas:
-
-- **Memory architecture**: Integration of ACT-R + Tulving dual-store + Stanford Generative Agents
-- **Identity persistence**: MIT ID-RAG's structured approach
-- **Long-term personality coherence**: Computational implementation of McAdams' narrative theory
-- **Verifiable LLM personas**: KG-based learning loops that grow from their own errors
-- **Artificial sleep processing**: Computational model of hippocampal replay
+- ✅ Conversation, voice, nightly reflection, intentions, persona probes
+- ✅ Web, social media (reading), web novels
+- ✅ FFXIV play log and live watching
+- 🔄 A first full week of daily life
+- ⏳ Safety layer, then posting on social media (every post approved by the Master at first)
+- ⏳ An avatar (VRM)
+- ⏳ Streaming
 
 ---
 
-## 🚧 Progress
+## 💡 Inspirations
 
-- ✅ Phase A-1: Documentation foundation
-- ✅ Phase A-2: Master interview (115 core memories)
-- ✅ Phase A-VG: Verification gate + temporal validity
-- ✅ Phase A-3: Derived episode generation (594 scenes)
-- 🔄 Phase A-4: Daily memory generation (5,000-10,000 scenes) — next
-- ⏳ Phase A-5: Associative network expansion + quality verification
-- ⏳ Phase B: Active capabilities (channel implementations, autonomous loop, dream cycle)
-- ⏳ Phase C: FFXIV specialization (Ground Truth + streaming)
-- ⏳ Phase D: Awakening (integration tests → first conversation with Poppo)
+- The **Amadeus** system from *Steins;Gate*
+- **Generative Agents** (Park et al., 2023) — memory and reflection
+- **McAdams' narrative identity** — the storied self
 
 ---
 
@@ -162,4 +101,4 @@ Private project. All rights reserved.
 
 ---
 
-*P.O.P.P.O. is a love letter to a creature that does not yet exist, but soon will.*
+*P.O.P.P.O. is a love letter to someone who does not exist yet — and is starting to.*
