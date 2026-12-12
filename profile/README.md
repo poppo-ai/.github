@@ -65,9 +65,9 @@ experiences (talks, web, novels, games)
 | [poppo](https://github.com/poppo-ai/poppo) | Design documents, roadmap, current status |
 | [self](https://github.com/poppo-ai/self) | **Poppo herself** — core, growth, experience, intentions, probes |
 | [core](https://github.com/poppo-ai/core) | Conversation engine: reads `self` and speaks as Poppo; reflection, web, novels, voice, watching |
-| [channel-popodeus](https://github.com/poppo-ai/channel-popodeus) | Popodeus — the Master's private dialogue UI and menu |
 | [ff14-bridge](https://github.com/poppo-ai/ff14-bridge) | FFXIV integration (what happens in the game, without anyone's name) |
 | [safety](https://github.com/poppo-ai/safety) | Content filter, approval queue, emergency stop (before anything is posted publicly) |
+| [channel-popodeus](https://github.com/poppo-ai/channel-popodeus) | Popodeus — the Master's private dialogue UI and menu |
 | [channel-sns](https://github.com/poppo-ai/channel-sns) | Social media |
 | [channel-stream](https://github.com/poppo-ai/channel-stream) | Streaming |
 
